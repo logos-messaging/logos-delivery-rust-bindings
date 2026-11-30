@@ -7,6 +7,13 @@ pub struct LogosdeliveryCreateNodeCtorReq {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LogosdeliveryAddPresetReq {
+    pub name: String,
+    #[serde(rename = "presetJson")]
+    pub preset_json: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LogosdeliveryStartNodeReq {}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -251,6 +258,15 @@ pub struct WakuLightpushPublishReq {
     pub pub_sub_topic: String,
     #[serde(rename = "jsonWakuMessage")]
     pub json_waku_message: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct WakuMixGetPeerRecordReq {}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct WakuMixAddPeerReq {
+    #[serde(rename = "recordJson")]
+    pub record_json: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
