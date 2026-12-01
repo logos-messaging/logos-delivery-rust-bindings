@@ -30,8 +30,9 @@ jobs:
           components: llvm-tools-preview
       - uses: actions-rs/cargo@v1
         continue-on-error: true
+      # grcov 0.10.9 pulls in crates that need Rust 1.89; keep a version that builds on 1.88.
       - run: |
-          cargo install grcov --locked;
+          cargo install grcov --version 0.10.8 --locked;
           cargo test --workspace --exclude logos-delivery --all-features;
           cargo test --workspace --exclude logos-delivery discv5_echo -- --ignored;
           cargo test --workspace --exclude logos-delivery default_echo -- --ignored;
