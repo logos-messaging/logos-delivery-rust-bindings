@@ -7,6 +7,13 @@ pub struct LogosdeliveryCreateNodeCtorReq {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LogosdeliveryAddPresetReq {
+    pub name: String,
+    #[serde(rename = "presetJson")]
+    pub preset_json: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LogosdeliveryStartNodeReq {}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
