@@ -1298,6 +1298,30 @@ impl LogosDeliveryCtx {
         decode_cbor::<String>(&raw_bytes)
     }
 
+    /// Adds the network preset `name`, or replaces it, for the nodes created
+    /// afterwards. Needs no node context. `presetJson` is a JSON object of preset
+    /// fields that may name a `base` preset; see `registerPreset`.
+    pub fn add_preset(name: String, preset_json: String, timeout: Duration) -> Result<String, String> {
+        let req = LogosdeliveryAddPresetReq { name, preset_json };
+        let req_bytes = encode_cbor(&req)?;
+        let raw_bytes = ffi_call_sync(timeout, |cb, ud| unsafe {
+            ffi::logosdelivery_add_preset(cb, ud, req_bytes.as_ptr(), req_bytes.len())
+        })?;
+        decode_cbor::<String>(&raw_bytes)
+    }
+
+    /// Adds the network preset `name`, or replaces it, for the nodes created
+    /// afterwards. Needs no node context. `presetJson` is a JSON object of preset
+    /// fields that may name a `base` preset; see `registerPreset`.
+    pub async fn add_preset_async(name: String, preset_json: String, timeout: Duration) -> Result<String, String> {
+        let req = LogosdeliveryAddPresetReq { name, preset_json };
+        let req_bytes = encode_cbor(&req)?;
+        let raw_bytes = ffi_call_async(timeout, move |cb, ud| unsafe {
+            ffi::logosdelivery_add_preset(cb, ud, req_bytes.as_ptr(), req_bytes.len())
+        }).await?;
+        decode_cbor::<String>(&raw_bytes)
+    }
+
     /// Stop every context the library still holds and join their threads.
     /// Call it before the process exits when a context is still alive, or when a
     /// static proc built the shared context.
